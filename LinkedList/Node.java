@@ -37,6 +37,21 @@ public class Node {
         }
     }
 
+    static void deleteByVal(Node head,int key){
+        if(head == null){
+            System.out.println("List is empty");
+            return;
+        }
+        Node temp = head;
+        while(temp!=null){
+            if(temp.next.data == key){
+                temp.next = temp.next.next;
+                return;                
+            }
+        }
+        System.out.println("Element not found in the List");
+    }
+
     public static void main(String[] args){
         int[] arr = {1,2,3,4,5};
         Node head = ConvertArrtoLL(arr);
