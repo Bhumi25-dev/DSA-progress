@@ -50,6 +50,7 @@ public class Node {
                 temp.next = temp.next.next;
                 return head;                
             }
+            temp = temp.next;
         }
         System.out.println("Element not found in the List");
         return head;
@@ -132,19 +133,7 @@ public class Node {
         int[] arr = {1,2,3,4,5};
         Node head = ConvertArrtoLL(arr);
         display(head);
-        head = deleteByVal(head, 1);
-        display(head);
-        head = deleteByPos(head, 3);
-        display(head);
-        head = insertElement(head, 10);
-        display(head);
-        head = insertByPos(head, 3, 4);
-        display(head);
-        head = deleteHead(head);
-        display(head);
-        head = deleteTail(head);
-        display(head);
-        head = insertAtHead(head, 12);
+        head = deleteByVal(head, 3);
         display(head);
     }
 }
