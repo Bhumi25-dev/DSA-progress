@@ -35,6 +35,7 @@ public class Node {
             if(temp.next!=null) System.out.print("->");
             temp = temp.next;
         }
+        System.out.println("");
     }
 
     static void deleteByVal(Node head,int key){
@@ -52,9 +53,36 @@ public class Node {
         System.out.println("Element not found in the List");
     }
 
+    static Node deleteByPos(Node head,int pos){
+        if(head == null){
+            System.out.println("List is empty");
+            return null;
+        }
+        if(pos==1){
+            return head.next;
+        }
+        Node temp = head;
+        int ctr = 1;
+        while(ctr<pos && temp!=null){
+            temp = temp.next;
+            ctr++;
+        }
+        if(temp != null){
+            temp.next = temp.next.next;
+            return head;
+        }
+        System.out.println("Position does not exist");
+        return head;
+
+    }
+
     public static void main(String[] args){
         int[] arr = {1,2,3,4,5};
         Node head = ConvertArrtoLL(arr);
+        display(head);
+        deleteByVal(head, 2);
+        display(head);
+        head = deleteByPos(head, 3);
         display(head);
     }
 }
