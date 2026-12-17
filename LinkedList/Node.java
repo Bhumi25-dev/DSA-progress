@@ -82,6 +82,18 @@ public class Node {
         return deleteByPos(head,1);
     }
 
+    static Node deleteTail(Node head){
+        if(head == null){
+            System.out.println("List is Empty");
+            return null;
+        }
+        if(head.next == null) return null;
+        Node temp = head;
+        while(temp.next.next!=null) temp = temp.next;
+        temp.next = null;
+        return head;  
+    }
+
     static Node insertElement(Node head,int ele){
         Node temp = new Node(ele,null);
         if(head == null) return temp;
@@ -125,6 +137,8 @@ public class Node {
         head = insertByPos(head, 3, 4);
         display(head);
         head = deleteHead(head);
+        display(head);
+        head = deleteTail(head);
         display(head);
     }
 }
