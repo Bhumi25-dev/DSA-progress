@@ -124,6 +124,10 @@ public class Node {
         return head;
     }
 
+    static Node insertAtHead(Node head, int ele){
+        return insertByPos(head, ele, 1);
+    }
+
     public static void main(String[] args){
         int[] arr = {1,2,3,4,5};
         Node head = ConvertArrtoLL(arr);
@@ -139,6 +143,8 @@ public class Node {
         head = deleteHead(head);
         display(head);
         head = deleteTail(head);
+        display(head);
+        head = insertAtHead(head, 12);
         display(head);
     }
 }
