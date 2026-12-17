@@ -87,6 +87,27 @@ public class Node {
         return head;
     }
 
+    static Node insertByPos(Node head, int ele, int pos){
+        Node temp = new Node(ele);
+        if(pos == 1){
+            temp.next = head;
+            return temp;
+        }
+        int ctr = 2;
+        Node temp1 = head;
+        while(ctr<pos && temp1!=null){
+            ctr++;
+            temp1=temp1.next;
+        }
+        if(temp1!=null){
+            temp.next = temp1.next;
+            temp1.next = temp;
+            return head;
+        }
+        System.out.println("Position does not exist");
+        return head;
+    }
+
     public static void main(String[] args){
         int[] arr = {1,2,3,4,5};
         Node head = ConvertArrtoLL(arr);
@@ -96,6 +117,8 @@ public class Node {
         head = deleteByPos(head, 3);
         display(head);
         head = insertElement(head, 10);
+        display(head);
+        head = insertByPos(head, 3, 4);
         display(head);
     }
 }
