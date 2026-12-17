@@ -78,6 +78,10 @@ public class Node {
 
     }
 
+    static Node deleteHead(Node head){
+        return deleteByPos(head,1);
+    }
+
     static Node insertElement(Node head,int ele){
         Node temp = new Node(ele,null);
         if(head == null) return temp;
@@ -119,6 +123,8 @@ public class Node {
         head = insertElement(head, 10);
         display(head);
         head = insertByPos(head, 3, 4);
+        display(head);
+        head = deleteHead(head);
         display(head);
     }
 }
