@@ -78,6 +78,15 @@ public class Node {
 
     }
 
+    static Node insertElement(Node head,int ele){
+        Node temp = new Node(ele,null);
+        if(head == null) return temp;
+        Node temp1 = head;
+        while(temp1.next != null) temp1 = temp1.next;
+        temp1.next = temp;
+        return head;
+    }
+
     public static void main(String[] args){
         int[] arr = {1,2,3,4,5};
         Node head = ConvertArrtoLL(arr);
@@ -85,6 +94,8 @@ public class Node {
         head = deleteByVal(head, 1);
         display(head);
         head = deleteByPos(head, 3);
+        display(head);
+        head = insertElement(head, 10);
         display(head);
     }
 }
