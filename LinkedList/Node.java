@@ -129,11 +129,36 @@ public class Node {
         return insertByPos(head, ele, 1);
     }
 
+        static Node insertBeforeX(Node head,int ele, int x){
+        Node temp = new Node(ele,null);
+        if (head == null) {
+            System.out.println(x + " does not exist in Linked List");
+            return head;
+        }
+        if(head.data == x){
+            temp.next = head;
+            return temp;
+        }
+        Node temp1 = head;
+        while(temp1.next != null){
+            if(temp1.next.data == x){
+                temp.next = temp1.next;
+                temp1.next = temp;
+                return head;
+            }
+            temp1 = temp1.next;
+        }
+        System.out.println(x+" does not exist in Linked List");
+        return head;
+    }
+
     public static void main(String[] args){
         int[] arr = {1,2,3,4,5};
         Node head = ConvertArrtoLL(arr);
         display(head);
         head = deleteByVal(head, 3);
+        display(head);
+        head = insertBeforeX(head, 3, 4);
         display(head);
     }
 }
