@@ -38,19 +38,21 @@ public class Node {
         System.out.println("");
     }
 
-    static void deleteByVal(Node head,int key){
+    static Node deleteByVal(Node head,int key){
         if(head == null){
             System.out.println("List is empty");
-            return;
+            return null;
         }
+        if(head.data == key) return head.next;
         Node temp = head;
-        while(temp!=null){
+        while(temp.next!=null){
             if(temp.next.data == key){
                 temp.next = temp.next.next;
-                return;                
+                return head;                
             }
         }
         System.out.println("Element not found in the List");
+        return head;
     }
 
     static Node deleteByPos(Node head,int pos){
@@ -80,7 +82,7 @@ public class Node {
         int[] arr = {1,2,3,4,5};
         Node head = ConvertArrtoLL(arr);
         display(head);
-        deleteByVal(head, 2);
+        head = deleteByVal(head, 1);
         display(head);
         head = deleteByPos(head, 3);
         display(head);
