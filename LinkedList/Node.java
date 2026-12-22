@@ -129,7 +129,7 @@ public class Node {
         return insertByPos(head, ele, 1);
     }
 
-        static Node insertBeforeX(Node head,int ele, int x){
+    static Node insertBeforeX(Node head,int ele, int x){
         Node temp = new Node(ele,null);
         if (head == null) {
             System.out.println(x + " does not exist in Linked List");
@@ -152,13 +152,25 @@ public class Node {
         return head;
     }
 
+    static boolean searchX(Node head,int x){
+        if(head==null){
+            System.err.println("List is Empty");
+            return false;
+        }
+        Node temp = head;
+        while(temp!=null){
+            if(temp.data == x) return true;
+            temp = temp.next;
+        }
+        return false;
+    }
+
     public static void main(String[] args){
         int[] arr = {1,2,3,4,5};
         Node head = ConvertArrtoLL(arr);
         display(head);
-        head = deleteByVal(head, 3);
-        display(head);
-        head = insertBeforeX(head, 3, 4);
-        display(head);
+        int x = Integer.parseInt(args[0]);
+        if(searchX(head,x)) System.err.println("List contains "+x);
+        else System.err.println("List does not contain "+x);
     }
 }
