@@ -165,12 +165,21 @@ public class Node {
         return false;
     }
 
+    static int lengthOfLL(Node head){
+        Node temp = head;
+        int ctr = 0;
+        while(temp != null){
+            ctr++;
+            temp = temp.next;
+        }
+        return ctr;
+    }
+
     public static void main(String[] args){
         int[] arr = {1,2,3,4,5};
         Node head = ConvertArrtoLL(arr);
         display(head);
-        int x = Integer.parseInt(args[0]);
-        if(searchX(head,x)) System.err.println("List contains "+x);
-        else System.err.println("List does not contain "+x);
+        head = insertElement(head, 20);
+        System.err.println("Length of LL: "+lengthOfLL(head));
     }
 }
